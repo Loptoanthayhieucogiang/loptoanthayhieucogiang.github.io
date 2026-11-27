@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LỚP TOÁN THẦY HIẾU - CÔ GIANG | Toán 6 - 7 - 8 - 9 - 10 - 11 - 12</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX để hiển thị công thức Toán học chuẩn LaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Thanh cuộn tinh gọn cho mục lục chương và bài */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .katex {
+            font-size: 1.06em;
+        }
+        /* Ẩn thanh cuộn ngang trên thanh chọn lớp mobile nhưng vẫn vuốt mượt */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- ==================== 1. THANH THÔNG TIN TRÊN CÙNG ==================== -->
+    <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-sky-700 text-white text-xs py-1.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-3">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-amber-300"></i>
+                    <span>Đ. Yên Ninh - P. Yên Bái</span>
+                </span>
+                <span class="hidden sm:inline text-blue-300">|</span>
+                <span class="hidden sm:flex items-center gap-1.5">
+                    <i class="fa-solid fa-graduation-cap text-amber-300"></i>
+                    <span>Luyện thi & Bồi dưỡng Toán THCS - THPT</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="tel:0963034313" class="font-semibold hover:text-amber-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone-volume text-amber-300"></i>
+                    <span>SĐT / Zalo: 0963.034.313</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. TOP HEADER NAVIGATION (STICKY) ==================== -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
+                
+                <!-- Hàng 1 (Mobile/Tablet) / Cột trái (Desktop): Logo + Nút Đăng nhập Mobile -->
+                <div class="flex items-center justify-between gap-3">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-amber-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition shrink-0">
+                            <i class="fa-solid fa-compass-drafting text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                                Lớp Toán <span class="text-blue-600">Thầy Hiếu</span> - <span class="text-orange-500">Cô Giang</span>
+                            </h1>
+                            <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+                                Hệ thống bài giảng video & luyện tập Toán trực tuyến
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- Khu vực Đăng nhập / Tài khoản trên Mobile & Tablet -->
+                    <div id="auth-area-mobile" class="flex xl:hidden items-center gap-2 shrink-0">
+                        <!-- Render tự động bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Ở giữa: 7 Nút chọn khối lớp TOÁN 6 -> TOÁN 12 (cuộn ngang mượt trên mobile) -->
+                <nav aria-label="Chọn khối lớp" class="flex items-center overflow-x-auto no-scrollbar pb-0.5 xl:pb-0">
+                    <div class="inline-flex items-center gap-1 sm:gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200/80 min-w-max mx-auto">
+                        <button onclick="selectGrade(6)" id="nav-grade-6" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 6</button>
+                        <button onclick="selectGrade(7)" id="nav-grade-7" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 7</button>
+                        <button onclick="selectGrade(8)" id="nav-grade-8" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-blue-600 text-white shadow-md">Toán 8</button>
+                        <button onclick="selectGrade(9)" id="nav-grade-9" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 9</button>
+                        <button onclick="selectGrade(10)" id="nav-grade-10" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 10</button>
+                        <button onclick="selectGrade(11)" id="nav-grade-11" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 11</button>
+                        <button onclick="selectGrade(12)" id="nav-grade-12" class="nav-grade-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer text-slate-600 hover:text-blue-600 hover:bg-white/70">Toán 12</button>
+                    </div>
+                </nav>
+
+                <!-- Bên phải (Desktop): Khu vực Đăng nhập / Tài khoản học viên -->
+                <div id="auth-area-desktop" class="hidden xl:flex items-center gap-2.5 shrink-0">
+                    <!-- Render tự động bằng JS -->
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. KHU VỰC HỌC TẬP CHÍNH (2 CỘT TRỰC QUAN) ==================== -->
+    <main id="khu-vuc-hoc-tap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- ==================== CỘT TRÁI: SIDEBAR MỤC LỤC CHƯƠNG -> BÀI (4 CỘT) ==================== -->
+            <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Header Sidebar -->
+                <div class="bg-gradient-to-r from-blue-700 to-blue-600 px-4 py-3.5 text-white">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="sidebar-title" class="font-extrabold text-sm sm:text-base tracking-wide uppercase">
+                            CHƯƠNG TRÌNH TOÁN 8
+                        </h2>
+                        <span id="sidebar-stats" class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-semibold shrink-0">
+                            10 chương
+                        </span>
+                    </div>
+                    
+                    <!-- Ô tìm kiếm nhanh tên bài học -->
+                    <div class="mt-3 relative">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="lesson-search-input" oninput="filterLessons(this.value)" 
+                               placeholder="Tìm nhanh tên bài học (VD: Thalès, Hàm số...)" 
+                               class="w-full pl-9 pr-8 py-2 rounded-xl bg-white text-slate-800 placeholder-slate-400 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs cursor-pointer">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chú thích phân quyền bài học -->
+                <div id="sidebar-legend" class="px-4 py-2 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between text-[11px] text-slate-600">
+                    <!-- Render tự động theo trạng thái đăng nhập -->
+                </div>
+
+                <!-- Danh sách Chương dạng Accordion -->
+                <div id="accordion-curriculum" class="p-2.5 space-y-2 max-h-[680px] overflow-y-auto custom-scrollbar">
+                    <!-- Render tự động bằng JavaScript -->
+                </div>
+            </aside>
+
+            <!-- ==================== CỘT PHẢI: KHU VỰC BÀI GIẢNG VIDEO & TÀI LIỆU (8 CỘT) ==================== -->
+            <section class="lg:col-span-8 space-y-5">
+                
+                <!-- Card Chính: Breadcrumb + Tiêu đề + Khung Video + Tabs Nội dung -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+                    
+                    <!-- Đường dẫn Breadcrumb -->
+                    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500 mb-2">
+                        <span id="bc-grade" class="text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md">Toán 8</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                        <span id="bc-chapter" class="text-slate-600">Chương IV. Định lí Thalès</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+                        <span id="bc-lesson" class="text-orange-600 font-bold">Bài 15. Định lí Thalès trong tam giác</span>
+                    </nav>
+
+                    <!-- Tiêu đề Bài học -->
+                    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                        <h2 id="main-lesson-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                            Bài 15. Định lí Thalès trong tam giác
+                        </h2>
+                        <span id="video-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>Học thử miễn phí</span>
+                        </span>
+                    </div>
+
+                    <!-- Khung Trình Phát Video 16:9 (Có 3 trạng thái: Phát video / Khóa yêu cầu đăng nhập / Đang cập nhật) -->
+                    <div class="mt-4">
+                        <!-- Trạng thái 1: Được phép xem & đã có youtubeId -->
+                        <div id="video-player-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner">
+                            <iframe id="youtube-iframe" class="w-full h-full" 
+                                    src="" 
+                                    title="Video bài giảng Toán Thầy Hiếu - Cô Giang" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <!-- Trạng thái 2: Bài học bị khóa (isFree: false và học sinh CHƯA đăng nhập) -->
+                        <div id="video-locked-wrapper" class="hidden relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-orange-300 shadow-lg flex flex-col items-center justify-center text-center p-5 sm:p-8 text-white">
+                            <!-- Nền hiệu ứng lưới mờ mô phỏng video bị khóa -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-slate-900/95 to-orange-950/90 backdrop-blur-md"></div>
+                            <div class="relative z-10 max-w-lg flex flex-col items-center">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center text-2xl sm:text-3xl mb-3.5 shadow-xl ring-4 ring-orange-500/25">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-[11px] font-extrabold uppercase tracking-wider mb-2 border border-orange-400/30">
+                                    Bài giảng dành riêng cho học viên
+                                </span>
+                                <h3 class="text-base sm:text-xl font-extrabold text-white leading-snug">
+                                    Nội dung dành riêng cho học viên Lớp Toán Thầy Hiếu - Cô Giang
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                                    Bài học này đã được khóa. Vui lòng đăng nhập bằng tài khoản học viên để mở khóa toàn bộ video bài giảng, tóm tắt lý thuyết và phiếu bài tập PDF.
+                                </p>
+                                <div class="mt-5 flex flex-wrap items-center justify-center gap-3 w-full">
+                                    <button onclick="openLoginModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-right-to-bracket"></i>
+                                        <span>Đăng nhập để mở khóa</span>
+                                    </button>
+                                    <a href="https://zalo.me/0963034313" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                                        <i class="fa-solid fa-comment-dots"></i>
+                                        <span>Liên hệ cấp tài khoản (Zalo 0963.034.313)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trạng thái 3: Được phép xem nhưng Thầy chưa dán youtubeId ("") -->
+                        <div id="video-placeholder-wrapper" class="hidden relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 border border-slate-700 flex flex-col items-center justify-center text-center p-6 text-white">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-3xl mb-4 shadow-lg">
+                                <i class="fa-solid fa-clapperboard"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-400/30">
+                                Đang cập nhật bài giảng
+                            </span>
+                            <h3 class="text-base sm:text-xl font-extrabold text-white max-w-lg">
+                                Video bài giảng đang được Thầy Hiếu - Cô Giang biên tập và cập nhật
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-300 max-w-md mt-2 leading-relaxed">
+                                Trong lúc chờ video hoàn thiện, các em hãy xem trước phần <strong>Tóm tắt kiến thức trọng tâm</strong> và làm <strong>Luyện tập trắc nghiệm</strong> ngay bên dưới nhé!
+                            </p>
+                        </div>
+
+                        <!-- Thanh điều hướng Bài trước / Bài sau -->
+                        <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+                            <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Bài trước</span>
+                            </button>
+                            <span class="text-slate-400 hidden sm:inline">Giảng dạy: <strong class="text-slate-600">Thầy Hiếu - Cô Giang</strong></span>
+                            <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                                <span>Bài tiếp theo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ==================== 3 TABS NỘI DUNG BÊN DƯỚI VIDEO ==================== -->
+                    <div class="mt-6">
+                        <div class="grid grid-cols-3 gap-2 p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80">
+                            <button onclick="switchContentTab('theory')" id="content-tab-theory" 
+                                    class="content-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-blue-700 shadow-sm">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                                <span class="truncate">Tóm tắt kiến thức trọng tâm</span>
+                            </button>
+                            <button onclick="switchContentTab('pdf')" id="content-tab-pdf" 
+                                    class="content-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900">
+                                <i class="fa-solid fa-file-pdf text-orange-500"></i>
+                                <span class="truncate">Phiếu bài tập PDF</span>
+                            </button>
+                            <button onclick="switchContentTab('quiz')" id="content-tab-quiz" 
+                                    class="content-tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:text-slate-900">
+                                <i class="fa-solid fa-check-double text-emerald-600"></i>
+                                <span class="truncate">Luyện tập trắc nghiệm</span>
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: TÓM TẮT KIẾN THỨC TRỌNG TÂM -->
+                        <div id="panel-theory" class="mt-4 relative bg-gradient-to-br from-blue-50/70 via-white to-amber-50/40 rounded-2xl p-5 border border-blue-100 overflow-hidden">
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-blue-100">
+                                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                                    <i class="fa-solid fa-bookmark text-blue-600"></i>
+                                    <span>Kiến thức trọng tâm & Phương pháp giải</span>
+                                </h3>
+                                <span class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">Toán THCS & THPT</span>
+                            </div>
+                            <div id="lesson-theory-content" class="space-y-3.5 text-sm sm:text-base text-slate-700 leading-relaxed transition duration-200">
+                                <!-- Nội dung lý thuyết & công thức KaTeX -->
+                            </div>
+                            <!-- Lớp phủ che mờ khi bài bị khóa -->
+                            <div id="theory-lock-overlay" class="hidden absolute inset-0 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
+                                <div class="bg-white p-4 rounded-2xl shadow-md border border-orange-200 max-w-sm">
+                                    <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                                        <i class="fa-solid fa-lock text-orange-500 mr-1.5"></i>Tóm tắt lý thuyết bị khóa
+                                    </p>
+                                    <p class="text-xs text-slate-500 mb-3">Vui lòng đăng nhập tài khoản học viên để xem chi tiết nội dung bài học này.</p>
+                                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">
+                                        Đăng nhập ngay
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: PHIẾU BÀI TẬP PDF -->
+                        <div id="panel-pdf" class="hidden mt-4 relative bg-orange-50/50 rounded-2xl p-5 sm:p-6 border border-orange-200/80 overflow-hidden">
+                            <div id="pdf-content-box" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition duration-200">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">
+                                        <i class="fa-solid fa-file-arrow-down"></i>
+                                    </div>
+                                    <div>
+                                        <h3 id="pdf-card-title" class="font-extrabold text-slate-900 text-base sm:text-lg">
+                                            Phiếu bài tập tự luyện: Bài 15. Định lí Thalès trong tam giác
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                            Biên soạn chuẩn LaTeX bởi <strong>Lớp Toán Thầy Hiếu - Cô Giang</strong>. Gồm các bài tập phân dạng từ cơ bản đến nâng cao kèm hướng dẫn giải chi tiết.
+                                        </p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadCurrentPDF()" 
+                                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Tải Phiếu Bài Tập</span>
+                                </button>
+                            </div>
+                            <!-- Lớp phủ che mờ PDF khi bài bị khóa -->
+                            <div id="pdf-lock-overlay" class="hidden absolute inset-0 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 text-center">
+                                <div class="bg-white p-4 rounded-2xl shadow-md border border-orange-200 max-w-sm">
+                                    <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                                        <i class="fa-solid fa-lock text-orange-500 mr-1.5"></i>Tài liệu PDF dành cho học viên
+                                    </p>
+                                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">
+                                        Đăng nhập để tải tài liệu
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: LUYỆN TẬP TRẮC NGHIỆM -->
+                        <div id="panel-quiz" class="hidden mt-4 bg-white rounded-2xl p-5 border border-slate-200">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                                        <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
+                                        <span>Bài tập trắc nghiệm củng cố</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Bấm chọn một đáp án để kiểm tra kết quả và xem lời giải chi tiết ngay lập tức</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="quiz-score-display" class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm">
+                                        Điểm: 0 / 3
+                                    </span>
+                                    <button onclick="resetCurrentQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+                                        <i class="fa-solid fa-rotate-right mr-1"></i>Làm lại
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="quiz-questions-list" class="mt-4 space-y-5">
+                                <!-- Câu hỏi trắc nghiệm render tự động -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==================== 4. GIỚI THIỆU LỚP HỌC & BẢNG VÀNG THÀNH TÍCH ==================== -->
+    <section class="bg-white border-t border-slate-200 py-10 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase">
+                        Lớp Toán Thầy Hiếu - Cô Giang • Yên Bái
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                        Kèm cặp nhóm nhỏ <span class="text-orange-500">2 – 3 học sinh</span> từ Lớp 6 đến Lớp 12
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tại <strong>Đ. Yên Ninh - P. Yên Bái</strong>, Thầy Hiếu và Cô Giang trực tiếp giảng dạy các lớp Toán THCS & THPT theo mô hình nhóm siêu nhỏ giúp các em nắm vững bản chất kiến thức, rèn kỹ năng trình bày tự luận và bứt phá điểm số trong kỳ thi vào 10 & Tốt nghiệp THPT.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="openTrialModal()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-calendar-check mr-1.5"></i>Đăng ký học thử / cấp tài khoản
+                        </button>
+                        <a href="https://zalo.me/0963034313" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition">
+                            <i class="fa-solid fa-comment-dots text-blue-600 mr-1.5"></i>Tư vấn qua Zalo: 0963.034.313
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-slate-900 text-sm">Nguyễn Minh Anh</span>
+                            <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 font-extrabold text-xs">9.5 Điểm</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Thi tuyển sinh vào lớp 10 THPT</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-slate-900 text-sm">Trần Hoàng Nam</span>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-700 font-extrabold text-xs">9.6 Điểm</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Thi Tốt nghiệp THPT môn Toán</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-slate-900 text-sm">Lê Bảo Trâm</span>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 font-extrabold text-xs">Giải Ba HSG</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Kỳ thi Học sinh giỏi Toán cấp Tỉnh</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200/80">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-slate-900 text-sm">Phạm Gia Huy</span>
+                            <span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 font-extrabold text-xs">9.75 Điểm</span>
+                        </div>
+                        <p class="text-xs text-slate-500">Kiểm tra cuối kỳ II - Toán 8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="text-sm font-bold text-white">
+                Lớp Toán Thầy Hiếu - Cô Giang • Hệ thống học Toán trực tuyến Lớp 6 – 12
+            </p>
+            <p class="text-xs text-slate-400">
+                Địa chỉ: Đ. Yên Ninh - P. Yên Bái • SĐT / Zalo: <a href="tel:0963034313" class="text-amber-400 font-semibold hover:underline">0963.034.313</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ĐĂNG NHẬP HỌC VIÊN ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Đăng Nhập Học Viên</h3>
+                    <p class="text-xs text-slate-500">Mở khóa toàn bộ bài giảng Toán 6 – 12</p>
+                </div>
+            </div>
+
+            <!-- Thông báo lỗi đăng nhập -->
+            <div id="login-error-box" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation shrink-0"></i>
+                <span id="login-error-text">Tên đăng nhập hoặc mật khẩu không đúng!</span>
+            </div>
+
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập hoặc SĐT *</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="login-username" required placeholder="Nhập tài khoản học viên..." 
+                               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu *</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." 
+                               class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Đăng nhập ngay
+                </button>
+            </form>
+
+            <!-- Nút dùng thử tài khoản mẫu 1 click cho Thầy Hiếu test -->
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2.5">
+                <button type="button" onclick="quickDemoLogin()" 
+                        class="w-full py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
+                    <span>Dùng thử tài khoản mẫu (hocsinh / 123456)</span>
+                </button>
+                <p class="text-[11px] text-center text-slate-500">
+                    Chưa có tài khoản? Liên hệ Thầy Hiếu - Cô Giang qua Zalo <a href="https://zalo.me/0963034313" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">0963.034.313</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ĐĂNG KÝ HỌC THỬ ==================== -->
+    <div id="trial-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeTrialModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Đăng Ký Học & Cấp Tài Khoản</h3>
+                    <p class="text-xs text-slate-500">Đ. Yên Ninh - P. Yên Bái • SĐT: 0963.034.313</p>
+                </div>
+            </div>
+
+            <form id="trial-form" onsubmit="submitTrialForm(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên học sinh *</label>
+                    <input type="text" id="student-name" required placeholder="Nhập họ tên học sinh..." 
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Khối lớp *</label>
+                        <select id="student-grade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500">
+                            <option value="Toán 6">Toán 6</option>
+                            <option value="Toán 7">Toán 7</option>
+                            <option value="Toán 8" selected>Toán 8</option>
+                            <option value="Toán 9">Toán 9</option>
+                            <option value="Toán 10">Toán 10</option>
+                            <option value="Toán 11">Toán 11</option>
+                            <option value="Toán 12">Toán 12</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">SĐT Phụ huynh *</label>
+                        <input type="tel" id="parent-phone" required placeholder="09xx.xxx.xxx" 
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú thêm</label>
+                    <textarea id="student-note" rows="2" placeholder="Ví dụ: Xin cấp tài khoản xem video Toán 9, đăng ký học nhóm..." 
+                              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                    Gửi yêu cầu ngay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST THÔNG BÁO ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-icon" class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h5 id="toast-title" class="font-bold text-sm">Thông báo</h5>
+            <p id="toast-message" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- ==================== DỮ LIỆU & LOGIC QUẢN LÝ BÀI GIẢNG - TÀI KHOẢN ==================== -->
+    <script>
+        /* =========================================================================================
+           HƯỚNG DẪN QUẢN TRỊ DÀNH CHO THẦY HIẾU - CÔ GIANG:
+           
+           (1) CÁCH THÊM / XÓA TÀI KHOẢN ĐĂNG NHẬP CHO HỌC SINH:
+               - Tìm danh sách `STUDENT_ACCOUNTS` ngay bên dưới.
+               - Mỗi học sinh là 1 dòng dạng:
+                 { username: "ten_dang_nhap", password: "mat_khau", fullName: "Họ tên HS", grade: "Lớp 8" },
+               - Thầy thêm bao nhiêu học sinh cũng được, nhớ có dấu phẩy `,` ở cuối mỗi dòng.
+
+           (2) CÁCH CHỈNH BÀI MIỄN PHÍ (HỌC THỬ) HAY KHÓA BÀI:
+               - Trong `curriculumData`, mỗi bài học có thuộc tính `isFree`:
+                 + `isFree: true`  -> Học sinh chưa đăng nhập vẫn xem được video (gắn nhãn xanh "Học thử").
+                 + `isFree: false` (hoặc không ghi) -> Bài bị khóa, bắt buộc học sinh phải đăng nhập mới xem được.
+
+           (3) CÁCH DÁN MÃ VIDEO YOUTUBE VÀO TỪNG BÀI:
+               - Ví dụ link YouTube của thầy là: https://www.youtube.com/watch?v=ABC123XYZ
+               - Thầy copy đoạn mã sau dấu "v=" là "ABC123XYZ" và dán vào mục `youtubeId: "ABC123XYZ"` của bài đó.
+           ========================================================================================= */
+
+        // 1. DANH SÁCH TÀI KHOẢN HỌC VIÊN ĐƯỢC CẤP QUYỀN MỞ KHÓA VIDEO
+        const STUDENT_ACCOUNTS = [
+            { username: "hocsinh", password: "123456", fullName: "Học Viên Dùng Thử", grade: "Toán 6 - 12" },
+            { username: "hs01", password: "thayhieu2026", fullName: "Nguyễn Minh Anh", grade: "Lớp 9" },
+            { username: "hs02", password: "thayhieu2026", fullName: "Trần Hoàng Nam", grade: "Lớp 8" },
+            { username: "hs03", password: "thayhieu2026", fullName: "Lê Bảo Trâm", grade: "Lớp 12" }
+        ];
+
+        // 2. DỮ LIỆU CHƯƠNG TRÌNH ĐẦY ĐỦ 7 KHỐI LỚP (TOÁN 6 -> TOÁN 12)
+        const curriculumData = {
+            // ==================== TOÁN 6 ====================
+            6: {
+                gradeLabel: "Toán 6",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 6",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Tập hợp các số tự nhiên",
+                        lessons: [
+                            {
+                                id: "6-1",
+                                title: "Bài 1. Tập hợp",
+                                youtubeId: "52ZuenThhG0", // Video học thử mẫu (Thầy Hiếu thay ID video của thầy vào đây)
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Khái niệm tập hợp:</strong> Một tập hợp (gọi tắt là tập) bao gồm những đối tượng nhất định. Các đối tượng ấy được gọi là những <em>phần tử</em> của tập hợp.</p>
+                                    <p><strong>2. Ký hiệu thuộc và không thuộc:</strong> $x \\in A$ (thuộc) và $y \\notin A$ (không thuộc).</p>
+                                `,
+                                quiz: [
+                                    {
+                                        question: "Cho tập hợp $M = \\{1; 3; 5; 7\\}$. Khẳng định nào sau đây là ĐÚNG?",
+                                        options: ["$2 \\in M$", "$5 \\in M$", "$7 \\notin M$", "$0 \\in M$"],
+                                        correct: 1,
+                                        explanation: "Số $5$ nằm trong tập hợp $M$, nên viết là $5 \\in M$."
+                                    },
+                                    {
+                                        question: "Viết tập hợp $A$ các số tự nhiên nhỏ hơn $4$ bằng cách liệt kê phần tử:",
+                                        options: ["$A = \\{1; 2; 3; 4\\}$", "$A = \\{0; 1; 2; 3\\}$", "$A = \\{1; 2; 3\\}$", "$A = \\{0; 1; 2; 3; 4\\}$"],
+                                        correct: 1,
+                                        explanation: "Các số tự nhiên nhỏ hơn $4$ gồm $0, 1, 2, 3$."
+                                    }
+                                ]
+                            },
+                            { id: "6-2", title: "Bài 2. Cách ghi số tự nhiên", youtubeId: "", isFree: false },
+                            { id: "6-3", title: "Bài 3. Thứ tự trong tập hợp các số tự nhiên", youtubeId: "", isFree: false },
+                            { id: "6-4", title: "Bài 4. Phép cộng và phép trừ số tự nhiên", youtubeId: "", isFree: false },
+                            { id: "6-5", title: "Bài 5. Phép nhân và phép chia số tự nhiên", youtubeId: "", isFree: false },
+                            { id: "6-6", title: "Bài 6. Lũy thừa với số mũ tự nhiên", youtubeId: "", isFree: false },
+                            { id: "6-7", title: "Bài 7. Thứ tự thực hiện các phép tính", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Tính chia hết trong tập hợp các số tự nhiên",
+                        lessons: [
+                            { id: "6-8", title: "Bài 8. Quan hệ chia hết và tính chất", youtubeId: "", isFree: true },
+                            { id: "6-9", title: "Bài 9. Dấu hiệu chia hết", youtubeId: "", isFree: false },
+                            { id: "6-10", title: "Bài 10. Số nguyên tố", youtubeId: "", isFree: false },
+                            { id: "6-11", title: "Bài 11. Ước chung. Ước chung lớn nhất", youtubeId: "", isFree: false },
+                            { id: "6-12", title: "Bài 12. Bội chung. Bội chung nhỏ nhất", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Số nguyên",
+                        lessons: [
+                            { id: "6-13", title: "Bài 13. Tập hợp các số nguyên", youtubeId: "", isFree: false },
+                            { id: "6-14", title: "Bài 14. Phép cộng và phép trừ số nguyên", youtubeId: "", isFree: false },
+                            { id: "6-15", title: "Bài 15. Quy tắc dấu ngoặc", youtubeId: "", isFree: false },
+                            { id: "6-16", title: "Bài 16. Phép nhân số nguyên", youtubeId: "", isFree: false },
+                            { id: "6-17", title: "Bài 17. Phép chia hết. Ước và bội của một số nguyên", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Một số hình phẳng trong thực tiễn",
+                        lessons: [
+                            { id: "6-18", title: "Bài 18. Hình tam giác đều. Hình vuông. Hình lục giác đều", youtubeId: "", isFree: false },
+                            { id: "6-19", title: "Bài 19. Hình chữ nhật. Hình thoi. Hình bình hành. Hình thang cân", youtubeId: "", isFree: false },
+                            { id: "6-20", title: "Bài 20. Chu vi và diện tích của một số tứ giác đã học", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Tính đối xứng của hình phẳng trong tự nhiên",
+                        lessons: [
+                            { id: "6-21", title: "Bài 21. Hình có trục đối xứng", youtubeId: "", isFree: false },
+                            { id: "6-22", title: "Bài 22. Hình có tâm đối xứng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Phân số",
+                        lessons: [
+                            { id: "6-23", title: "Bài 23. Mở rộng phân số. Phân số bằng nhau", youtubeId: "", isFree: false },
+                            { id: "6-24", title: "Bài 24. So sánh phân số. Hỗn số dương", youtubeId: "", isFree: false },
+                            { id: "6-25", title: "Bài 25. Phép cộng và phép trừ phân số", youtubeId: "", isFree: false },
+                            { id: "6-26", title: "Bài 26. Phép nhân và phép chia phân số", youtubeId: "", isFree: false },
+                            { id: "6-27", title: "Bài 27. Hai bài toán về phân số", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Số thập phân",
+                        lessons: [
+                            { id: "6-28", title: "Bài 28. Số thập phân", youtubeId: "", isFree: false },
+                            { id: "6-29", title: "Bài 29. Tính toán với số thập phân", youtubeId: "", isFree: false },
+                            { id: "6-30", title: "Bài 30. Làm tròn và ước lượng", youtubeId: "", isFree: false },
+                            { id: "6-31", title: "Bài 31. Một số bài toán về tỉ số và tỉ số phần trăm", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Những hình hình học cơ bản",
+                        lessons: [
+                            { id: "6-32", title: "Bài 32. Điểm và đường thẳng", youtubeId: "", isFree: false },
+                            { id: "6-33", title: "Bài 33. Điểm nằm giữa hai điểm. Tia", youtubeId: "", isFree: false },
+                            { id: "6-34", title: "Bài 34. Đoạn thẳng. Độ dài đoạn thẳng", youtubeId: "", isFree: false },
+                            { id: "6-35", title: "Bài 35. Trung điểm của đoạn thẳng", youtubeId: "", isFree: false },
+                            { id: "6-36", title: "Bài 36. Góc", youtubeId: "", isFree: false },
+                            { id: "6-37", title: "Bài 37. Số đo góc", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Dữ liệu và xác suất thực nghiệm",
+                        lessons: [
+                            { id: "6-38", title: "Bài 38. Dữ liệu và thu thập dữ liệu", youtubeId: "", isFree: false },
+                            { id: "6-39", title: "Bài 39. Bảng thống kê và biểu đồ tranh", youtubeId: "", isFree: false },
+                            { id: "6-40", title: "Bài 40. Biểu đồ cột", youtubeId: "", isFree: false },
+                            { id: "6-41", title: "Bài 41. Biểu đồ cột kép", youtubeId: "", isFree: false },
+                            { id: "6-42", title: "Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm", youtubeId: "", isFree: false },
+                            { id: "6-43", title: "Bài 43. Xác suất thực nghiệm", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 7 ====================
+            7: {
+                gradeLabel: "Toán 7",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 7",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Số hữu tỉ",
+                        lessons: [
+                            {
+                                id: "7-1",
+                                title: "Bài 1. Tập hợp các số hữu tỉ",
+                                youtubeId: "52ZuenThhG0",
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Khái niệm số hữu tỉ:</strong> Số hữu tỉ là số viết được dưới dạng phân số $\\frac{a}{b}$ với $a, b \\in \\mathbb{Z}, b \\neq 0$. Tập hợp các số hữu tỉ được ký hiệu là $\\mathbb{Q}$.</p>
+                                    <p><strong>2. Số đối:</strong> Hai số hữu tỉ có điểm biểu diễn nằm về hai phía của điểm gốc $0$ và cách đều điểm gốc $0$ được gọi là hai số đối nhau.</p>
+                                `
+                            },
+                            { id: "7-2", title: "Bài 2. Cộng, trừ, nhân, chia số hữu tỉ", youtubeId: "", isFree: false },
+                            { id: "7-3", title: "Bài 3. Lũy thừa với số mũ tự nhiên của một số hữu tỉ", youtubeId: "", isFree: false },
+                            { id: "7-4", title: "Bài 4. Thứ tự thực hiện các phép tính. Quy tắc chuyển vế", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Số thực",
+                        lessons: [
+                            { id: "7-5", title: "Bài 5. Làm quen với số thập phân vô hạn tuần hoàn", youtubeId: "", isFree: false },
+                            { id: "7-6", title: "Bài 6. Số vô tỉ. Căn bậc hai số học", youtubeId: "", isFree: false },
+                            { id: "7-7", title: "Bài 7. Tập hợp các số thực", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Góc và đường thẳng song song",
+                        lessons: [
+                            { id: "7-8", title: "Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc", youtubeId: "", isFree: true },
+                            { id: "7-9", title: "Bài 9. Hai đường thẳng song song và dấu hiệu nhận biết", youtubeId: "", isFree: false },
+                            { id: "7-10", title: "Bài 10. Tiên đề Euclid. Tính chất của hai đường thẳng song song", youtubeId: "", isFree: false },
+                            { id: "7-11", title: "Bài 11. Định lí và chứng minh định lí", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Tam giác bằng nhau",
+                        lessons: [
+                            { id: "7-12", title: "Bài 12. Tổng các góc trong một tam giác", youtubeId: "", isFree: false },
+                            { id: "7-13", title: "Bài 13. Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác", youtubeId: "", isFree: false },
+                            { id: "7-14", title: "Bài 14. Trường hợp bằng nhau thứ hai và thứ ba của tam giác", youtubeId: "", isFree: false },
+                            { id: "7-15", title: "Bài 15. Các trường hợp bằng nhau của tam giác vuông", youtubeId: "", isFree: false },
+                            { id: "7-16", title: "Bài 16. Tam giác cân. Đường trung trực của đoạn thẳng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Thu thập và biểu diễn dữ liệu",
+                        lessons: [
+                            { id: "7-17", title: "Bài 17. Thu thập và phân loại dữ liệu", youtubeId: "", isFree: false },
+                            { id: "7-18", title: "Bài 18. Biểu đồ hình quạt tròn", youtubeId: "", isFree: false },
+                            { id: "7-19", title: "Bài 19. Biểu đồ đoạn thẳng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Tỉ lệ thức và đại lượng tỉ lệ",
+                        lessons: [
+                            { id: "7-20", title: "Bài 20. Tỉ lệ thức", youtubeId: "", isFree: false },
+                            { id: "7-21", title: "Bài 21. Tính chất của dãy tỉ số bằng nhau", youtubeId: "", isFree: false },
+                            { id: "7-22", title: "Bài 22. Đại lượng tỉ lệ thuận", youtubeId: "", isFree: false },
+                            { id: "7-23", title: "Bài 23. Đại lượng tỉ lệ nghịch", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Biểu thức đại số và đa thức một biến",
+                        lessons: [
+                            { id: "7-24", title: "Bài 24. Biểu thức đại số", youtubeId: "", isFree: false },
+                            { id: "7-25", title: "Bài 25. Đa thức một biến", youtubeId: "", isFree: false },
+                            { id: "7-26", title: "Bài 26. Phép cộng và phép trừ đa thức một biến", youtubeId: "", isFree: false },
+                            { id: "7-27", title: "Bài 27. Phép nhân đa thức một biến", youtubeId: "", isFree: false },
+                            { id: "7-28", title: "Bài 28. Phép chia đa thức một biến", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Làm quen với biến cố và xác suất của biến cố",
+                        lessons: [
+                            { id: "7-29", title: "Bài 29. Làm quen với biến cố", youtubeId: "", isFree: false },
+                            { id: "7-30", title: "Bài 30. Làm quen với xác suất của biến cố", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Quan hệ giữa các yếu tố trong một tam giác",
+                        lessons: [
+                            { id: "7-31", title: "Bài 31. Quan hệ giữa góc và cạnh đối diện trong một tam giác", youtubeId: "", isFree: false },
+                            { id: "7-32", title: "Bài 32. Quan hệ giữa đường vuông góc và đường xiên", youtubeId: "", isFree: false },
+                            { id: "7-33", title: "Bài 33. Quan hệ giữa ba cạnh của một tam giác", youtubeId: "", isFree: false },
+                            { id: "7-34", title: "Bài 34. Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác", youtubeId: "", isFree: false },
+                            { id: "7-35", title: "Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương X. Một số hình khối trong thực tiễn",
+                        lessons: [
+                            { id: "7-36", title: "Bài 36. Hình hộp chữ nhật và hình lập phương", youtubeId: "", isFree: false },
+                            { id: "7-37", title: "Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 8 ====================
+            8: {
+                gradeLabel: "Toán 8",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 8",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Đa thức",
+                        lessons: [
+                            { id: "8-1", title: "Bài 1. Đơn thức", youtubeId: "", isFree: true },
+                            { id: "8-2", title: "Bài 2. Đa thức", youtubeId: "", isFree: false },
+                            { id: "8-3", title: "Bài 3. Phép cộng và phép trừ đa thức", youtubeId: "", isFree: false },
+                            { id: "8-4", title: "Bài 4. Phép nhân đa thức", youtubeId: "", isFree: false },
+                            { id: "8-5", title: "Bài 5. Phép chia đa thức cho đơn thức", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Hằng đẳng thức đáng nhớ và ứng dụng",
+                        lessons: [
+                            { id: "8-6", title: "Bài 6. Hiệu hai bình phương. Bình phương của một tổng hay một hiệu", youtubeId: "", isFree: true },
+                            { id: "8-7", title: "Bài 7. Lập phương của một tổng. Lập phương của một hiệu", youtubeId: "", isFree: false },
+                            { id: "8-8", title: "Bài 8. Tổng và hiệu hai lập phương", youtubeId: "", isFree: false },
+                            { id: "8-9", title: "Bài 9. Phân tích đa thức thành nhân tử", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Tứ giác",
+                        lessons: [
+                            { id: "8-10", title: "Bài 10. Tứ giác", youtubeId: "", isFree: false },
+                            { id: "8-11", title: "Bài 11. Hình thang cân", youtubeId: "", isFree: false },
+                            { id: "8-12", title: "Bài 12. Hình bình hành", youtubeId: "", isFree: false },
+                            { id: "8-13", title: "Bài 13. Hình chữ nhật", youtubeId: "", isFree: false },
+                            { id: "8-14", title: "Bài 14. Hình thoi và hình vuông", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Định lí Thalès",
+                        defaultOpen: true,
+                        lessons: [
+                            {
+                                id: "8-15",
+                                isDefaultLesson: true,
+                                title: "Bài 15. Định lí Thalès trong tam giác",
+                                youtubeId: "52ZuenThhG0", // Video học thử miễn phí mẫu
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Định lí Thalès:</strong> Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.</p>
+                                    <div class="bg-white p-4 rounded-xl border-l-4 border-orange-500 shadow-2xs my-2">
+                                        <p class="font-extrabold text-orange-600 mb-1.5">
+                                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Mẹo nhớ độc quyền Thầy Hiếu: Bộ 3 "Nhỏ – Nhỡ – To"
+                                        </p>
+                                        <p class="text-sm mb-2">Cho $\\Delta ABC$ có $MN \\parallel BC$ ($M \\in AB, N \\in AC$). Trên mỗi cạnh bên, gọi đoạn trên là <strong>Nhỏ</strong> ($AM, AN$), đoạn dưới là <strong>Nhỡ</strong> ($MB, NC$), và cả cạnh dài là <strong>To</strong> ($AB, AC$):</p>
+                                        <ul class="space-y-1.5 text-sm sm:text-base">
+                                            <li>• <strong>Nhỏ / Nhỡ:</strong> $$\\frac{AM}{MB} = \\frac{AN}{NC}$$</li>
+                                            <li>• <strong>Nhỏ / To:</strong> $$\\frac{AM}{AB} = \\frac{AN}{AC}$$</li>
+                                            <li>• <strong>Nhỡ / To:</strong> $$\\frac{MB}{AB} = \\frac{NC}{AC}$$</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-blue-100/70 p-3.5 rounded-xl border border-blue-200 mt-2">
+                                        <p class="font-bold text-blue-900">2. Hệ quả định lí Thalès (Khi có xuất hiện 2 đáy song song $MN$ và $BC$):</p>
+                                        <p class="text-xs sm:text-sm text-blue-800 italic mb-1">"Đã có đáy thì gạch bỏ thằng Nhỡ — chỉ dùng Nhỏ / To"</p>
+                                        <p class="text-center font-bold text-blue-900">$$\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$$</p>
+                                    </div>
+                                `,
+                                quiz: [
+                                    {
+                                        question: "Cho $\\Delta ABC$ có $MN \\parallel BC$ ($M \\in AB, N \\in AC$). Biết $AM = 2\\text{ cm}, MB = 4\\text{ cm}, AN = 3\\text{ cm}$. Độ dài đoạn $NC$ là:",
+                                        options: ["$6\\text{ cm}$", "$4,5\\text{ cm}$", "$5\\text{ cm}$", "$1,5\\text{ cm}$"],
+                                        correct: 0,
+                                        explanation: "Áp dụng quy tắc Nhỏ / Nhỡ: $\\frac{AM}{MB} = \\frac{AN}{NC} \\Rightarrow \\frac{2}{4} = \\frac{3}{NC} \\Rightarrow NC = 6\\text{ cm}$."
+                                    },
+                                    {
+                                        question: "Cho $\\Delta ABC$ có $MN \\parallel BC$ ($M \\in AB, N \\in AC$). Biết $AM = 3\\text{ cm}, AB = 9\\text{ cm}, BC = 12\\text{ cm}$. Độ dài đáy nhỏ $MN$ bằng:",
+                                        options: ["$6\\text{ cm}$", "$4\\text{ cm}$", "$3\\text{ cm}$", "$8\\text{ cm}$"],
+                                        correct: 1,
+                                        explanation: "Có đáy $MN, BC$ nên dùng hệ quả Nhỏ / To: $\\frac{AM}{AB} = \\frac{MN}{BC} \\Rightarrow \\frac{3}{9} = \\frac{MN}{12} \\Rightarrow MN = 4\\text{ cm}$."
+                                    }
+                                ]
+                            },
+                            { id: "8-16", title: "Bài 16. Đường trung bình của tam giác", youtubeId: "52ZuenThhG0", isFree: false },
+                            { id: "8-17", title: "Bài 17. Tính chất đường phân giác của tam giác", youtubeId: "52ZuenThhG0", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Dữ liệu và biểu đồ",
+                        lessons: [
+                            { id: "8-18", title: "Bài 18. Thu thập và phân loại dữ liệu", youtubeId: "", isFree: false },
+                            { id: "8-19", title: "Bài 19. Biểu diễn dữ liệu bằng bảng, biểu đồ", youtubeId: "", isFree: false },
+                            { id: "8-20", title: "Bài 20. Phân tích số liệu thống kê dựa vào biểu đồ", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Phân thức đại số",
+                        lessons: [
+                            { id: "8-21", title: "Bài 21. Phân thức đại số", youtubeId: "", isFree: false },
+                            { id: "8-22", title: "Bài 22. Tính chất cơ bản của phân thức đại số", youtubeId: "", isFree: false },
+                            { id: "8-23", title: "Bài 23. Phép cộng và phép trừ phân thức đại số", youtubeId: "", isFree: false },
+                            { id: "8-24", title: "Bài 24. Phép nhân và phép chia phân thức đại số", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Phương trình bậc nhất và hàm số bậc nhất",
+                        lessons: [
+                            { id: "8-25", title: "Bài 25. Phương trình bậc nhất một ẩn", youtubeId: "", isFree: false },
+                            { id: "8-26", title: "Bài 26. Giải bài toán bằng cách lập phương trình", youtubeId: "", isFree: false },
+                            { id: "8-27", title: "Bài 27. Khái niệm hàm số và đồ thị của hàm số", youtubeId: "", isFree: false },
+                            { id: "8-28", title: "Bài 28. Hàm số bậc nhất và đồ thị của hàm số bậc nhất", youtubeId: "", isFree: false },
+                            { id: "8-29", title: "Bài 29. Hệ số góc của đường thẳng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Mở đầu về tính xác suất của biến cố",
+                        lessons: [
+                            { id: "8-30", title: "Bài 30. Kết quả có thể và kết quả thuận lợi", youtubeId: "", isFree: false },
+                            { id: "8-31", title: "Bài 31. Cách tính xác suất của biến cố bằng tỉ số", youtubeId: "", isFree: false },
+                            { id: "8-32", title: "Bài 32. Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Tam giác đồng dạng",
+                        lessons: [
+                            { id: "8-33", title: "Bài 33. Hai tam giác đồng dạng", youtubeId: "", isFree: false },
+                            { id: "8-34", title: "Bài 34. Ba trường hợp đồng dạng của hai tam giác", youtubeId: "", isFree: false },
+                            { id: "8-35", title: "Bài 35. Định lí Pythagore và ứng dụng", youtubeId: "", isFree: false },
+                            { id: "8-36", title: "Bài 36. Các trường hợp đồng dạng của hai tam giác vuông", youtubeId: "", isFree: false },
+                            { id: "8-37", title: "Bài 37. Hình đồng dạng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương X. Một số hình khối trong thực tiễn",
+                        lessons: [
+                            { id: "8-38", title: "Bài 38. Hình chóp tam giác đều", youtubeId: "", isFree: false },
+                            { id: "8-39", title: "Bài 39. Hình chóp tứ giác đều", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 9 ====================
+            9: {
+                gradeLabel: "Toán 9",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 9",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+                        lessons: [
+                            {
+                                id: "9-1",
+                                title: "Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+                                youtubeId: "52ZuenThhG0",
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Phương trình bậc nhất hai ẩn:</strong> Là hệ thức dạng $ax + by = c$, trong đó $a, b, c$ là các số đã biết ($a \\neq 0$ hoặc $b \\neq 0$).</p>
+                                    <p><strong>2. Hệ hai phương trình bậc nhất hai ẩn:</strong> Có dạng $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$.</p>
+                                `
+                            },
+                            { id: "9-2", title: "Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn", youtubeId: "", isFree: false },
+                            { id: "9-3", title: "Bài 3. Giải bài toán bằng cách lập hệ phương trình", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Phương trình và bất phương trình bậc nhất một ẩn",
+                        lessons: [
+                            { id: "9-4", title: "Bài 4. Phương trình quy về phương trình bậc nhất một ẩn", youtubeId: "", isFree: false },
+                            { id: "9-5", title: "Bài 5. Bất đẳng thức và tính chất", youtubeId: "", isFree: false },
+                            { id: "9-6", title: "Bài 6. Bất phương trình bậc nhất một ẩn", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Căn bậc hai và căn bậc ba",
+                        lessons: [
+                            { id: "9-7", title: "Bài 7. Căn bậc hai và căn thức bậc hai", youtubeId: "", isFree: true },
+                            { id: "9-8", title: "Bài 8. Khai căn bậc hai với phép nhân và phép chia", youtubeId: "", isFree: false },
+                            { id: "9-9", title: "Bài 9. Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai", youtubeId: "", isFree: false },
+                            { id: "9-10", title: "Bài 10. Căn bậc ba và căn thức bậc ba", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Hệ thức lượng trong tam giác vuông",
+                        lessons: [
+                            { id: "9-11", title: "Bài 11. Tỉ số lượng giác của góc nhọn", youtubeId: "", isFree: false },
+                            { id: "9-12", title: "Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Đường tròn",
+                        lessons: [
+                            { id: "9-13", title: "Bài 13. Mở đầu về đường tròn", youtubeId: "", isFree: false },
+                            { id: "9-14", title: "Bài 14. Cung và dây của một đường tròn", youtubeId: "", isFree: false },
+                            { id: "9-15", title: "Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên", youtubeId: "", isFree: false },
+                            { id: "9-16", title: "Bài 16. Vị trí tương đối của đường thẳng và đường tròn", youtubeId: "", isFree: false },
+                            { id: "9-17", title: "Bài 17. Vị trí tương đối của hai đường tròn", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Hàm số y = ax^2 (a ≠ 0). Phương trình bậc hai một ẩn",
+                        lessons: [
+                            { id: "9-18", title: "Bài 18. Hàm số y = ax^2 (a ≠ 0)", youtubeId: "", isFree: false },
+                            { id: "9-19", title: "Bài 19. Phương trình bậc hai một ẩn", youtubeId: "", isFree: false },
+                            { id: "9-20", title: "Bài 20. Định lí Viète và ứng dụng", youtubeId: "", isFree: false },
+                            { id: "9-21", title: "Bài 21. Giải bài toán bằng cách lập phương trình", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Tần số và tần số tương đối",
+                        lessons: [
+                            { id: "9-22", title: "Bài 22. Bảng tần số và biểu đồ tần số", youtubeId: "", isFree: false },
+                            { id: "9-23", title: "Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối", youtubeId: "", isFree: false },
+                            { id: "9-24", title: "Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+                        lessons: [
+                            { id: "9-25", title: "Bài 25. Phép thử ngẫu nhiên và không gian mẫu", youtubeId: "", isFree: false },
+                            { id: "9-26", title: "Bài 26. Xác suất của biến cố liên quan tới phép thử", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Đường tròn ngoại tiếp và đường tròn nội tiếp",
+                        lessons: [
+                            { id: "9-27", title: "Bài 27. Góc nội tiếp", youtubeId: "", isFree: false },
+                            { id: "9-28", title: "Bài 28. Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác", youtubeId: "", isFree: false },
+                            { id: "9-29", title: "Bài 29. Tứ giác nội tiếp", youtubeId: "", isFree: false },
+                            { id: "9-30", title: "Bài 30. Đa giác đều", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương X. Một số hình khối trong thực tiễn",
+                        lessons: [
+                            { id: "9-31", title: "Bài 31. Hình trụ và hình nón", youtubeId: "", isFree: false },
+                            { id: "9-32", title: "Bài 32. Hình cầu", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 10 ====================
+            10: {
+                gradeLabel: "Toán 10",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 10",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Mệnh đề và tập hợp",
+                        lessons: [
+                            {
+                                id: "10-1",
+                                title: "Bài 1. Mệnh đề",
+                                youtubeId: "52ZuenThhG0",
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Mệnh đề toán học:</strong> Là một khẳng định đúng hoặc sai (không thể vừa đúng vừa sai).</p>
+                                    <p><strong>2. Mệnh đề phủ định:</strong> Ký hiệu $\\overline{P}$. Nếu $P$ đúng thì $\\overline{P}$ sai, và ngược lại.</p>
+                                    <p><strong>3. Ký hiệu với mọi & tồn tại:</strong> Phủ định của $\\forall x \\in X, P(x)$ là $\\exists x \\in X, \\overline{P(x)}$.</p>
+                                `,
+                                quiz: [
+                                    {
+                                        question: "Câu nào sau đây là một mệnh đề toán học?",
+                                        options: ["Hôm nay trời đẹp quá!", "Bạn làm bài tập chưa?", "$2 + 3 = 6$", "$x + 1 > 0$"],
+                                        correct: 2,
+                                        explanation: "Khẳng định '$2 + 3 = 6$' xác định được tính đúng/sai (sai), nên là một mệnh đề."
+                                    },
+                                    {
+                                        question: "Mệnh đề phủ định của mệnh đề '$\\forall x \\in \\mathbb{R}, x^2 + 1 > 0$' là:",
+                                        options: ["$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 0$", "$\\forall x \\in \\mathbb{R}, x^2 + 1 \\le 0$", "$\\exists x \\in \\mathbb{R}, x^2 + 1 < 0$", "$\\forall x \\in \\mathbb{R}, x^2 + 1 < 0$"],
+                                        correct: 0,
+                                        explanation: "Phủ định của $\\forall$ là $\\exists$, và phủ định của $>$ là $\\le$."
+                                    }
+                                ]
+                            },
+                            { id: "10-2", title: "Bài 2. Tập hợp và các phép toán trên tập hợp", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+                        lessons: [
+                            { id: "10-3", title: "Bài 3. Bất phương trình bậc nhất hai ẩn", youtubeId: "", isFree: false },
+                            { id: "10-4", title: "Bài 4. Hệ bất phương trình bậc nhất hai ẩn", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Hệ thức lượng trong tam giác",
+                        lessons: [
+                            { id: "10-5", title: "Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°", youtubeId: "", isFree: true },
+                            { id: "10-6", title: "Bài 6. Hệ thức lượng trong tam giác", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Vectơ",
+                        lessons: [
+                            { id: "10-7", title: "Bài 7. Các khái niệm mở đầu", youtubeId: "", isFree: false },
+                            { id: "10-8", title: "Bài 8. Tổng và hiệu của hai vectơ", youtubeId: "", isFree: false },
+                            { id: "10-9", title: "Bài 9. Tích của một vectơ với một số", youtubeId: "", isFree: false },
+                            { id: "10-10", title: "Bài 10. Vectơ trong mặt phẳng tọa độ", youtubeId: "", isFree: false },
+                            { id: "10-11", title: "Bài 11. Tích vô hướng của hai vectơ", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+                        lessons: [
+                            { id: "10-12", title: "Bài 12. Số gần đúng và sai số", youtubeId: "", isFree: false },
+                            { id: "10-13", title: "Bài 13. Các số đặc trưng đo xu thế trung tâm", youtubeId: "", isFree: false },
+                            { id: "10-14", title: "Bài 14. Các số đặc trưng đo độ phân tán", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Hàm số, đồ thị và ứng dụng",
+                        lessons: [
+                            { id: "10-15", title: "Bài 15. Hàm số", youtubeId: "", isFree: false },
+                            { id: "10-16", title: "Bài 16. Hàm số bậc hai", youtubeId: "", isFree: false },
+                            { id: "10-17", title: "Bài 17. Dấu của tam thức bậc hai", youtubeId: "", isFree: false },
+                            { id: "10-18", title: "Bài 18. Phương trình quy về phương trình bậc hai", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Phương pháp tọa độ trong mặt phẳng",
+                        lessons: [
+                            { id: "10-19", title: "Bài 19. Phương trình đường thẳng", youtubeId: "", isFree: false },
+                            { id: "10-20", title: "Bài 20. Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", youtubeId: "", isFree: false },
+                            { id: "10-21", title: "Bài 21. Đường tròn trong mặt phẳng tọa độ", youtubeId: "", isFree: false },
+                            { id: "10-22", title: "Bài 22. Ba đường conic", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Đại số tổ hợp",
+                        lessons: [
+                            { id: "10-23", title: "Bài 23. Quy tắc đếm", youtubeId: "", isFree: false },
+                            { id: "10-24", title: "Bài 24. Hoán vị, chỉnh hợp và tổ hợp", youtubeId: "", isFree: false },
+                            { id: "10-25", title: "Bài 25. Nhị thức Newton", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Tính xác suất theo định nghĩa cổ điển",
+                        lessons: [
+                            { id: "10-26", title: "Bài 26. Biến cố và định nghĩa cổ điển của xác suất", youtubeId: "", isFree: false },
+                            { id: "10-27", title: "Bài 27. Thực hành tính xác suất theo định nghĩa cổ điển", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 11 ====================
+            11: {
+                gradeLabel: "Toán 11",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 11",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Hàm số lượng giác và phương trình lượng giác",
+                        lessons: [
+                            {
+                                id: "11-1",
+                                title: "Bài 1. Giá trị lượng giác của góc lượng giác",
+                                youtubeId: "52ZuenThhG0",
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Đổi đơn vị đo góc:</strong> $1^\\circ = \\frac{\\pi}{180}\\text{ rad}$ và $1\\text{ rad} = \\left(\\frac{180}{\\pi}\\right)^\\circ$.</p>
+                                    <p><strong>2. Công thức lượng giác cơ bản:</strong></p>
+                                    <p>$$\\sin^2\\alpha + \\cos^2\\alpha = 1 \\quad ; \\quad 1 + \\tan^2\\alpha = \\frac{1}{\\cos^2\\alpha} \\quad ; \\quad 1 + \\cot^2\\alpha = \\frac{1}{\\sin^2\\alpha}$$</p>
+                                `
+                            },
+                            { id: "11-2", title: "Bài 2. Công thức lượng giác", youtubeId: "", isFree: false },
+                            { id: "11-3", title: "Bài 3. Hàm số lượng giác", youtubeId: "", isFree: false },
+                            { id: "11-4", title: "Bài 4. Phương trình lượng giác cơ bản", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Dãy số. Cấp số cộng và cấp số nhân",
+                        lessons: [
+                            { id: "11-5", title: "Bài 5. Dãy số", youtubeId: "", isFree: false },
+                            { id: "11-6", title: "Bài 6. Cấp số cộng", youtubeId: "", isFree: false },
+                            { id: "11-7", title: "Bài 7. Cấp số nhân", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm",
+                        lessons: [
+                            { id: "11-8", title: "Bài 8. Mẫu số liệu ghép nhóm", youtubeId: "", isFree: false },
+                            { id: "11-9", title: "Bài 9. Các số đặc trưng đo xu thế trung tâm", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Quan hệ song song trong không gian",
+                        lessons: [
+                            { id: "11-10", title: "Bài 10. Đường thẳng và mặt phẳng trong không gian", youtubeId: "", isFree: true },
+                            { id: "11-11", title: "Bài 11. Hai đường thẳng song song", youtubeId: "", isFree: false },
+                            { id: "11-12", title: "Bài 12. Đường thẳng và mặt phẳng song song", youtubeId: "", isFree: false },
+                            { id: "11-13", title: "Bài 13. Hai mặt phẳng song song", youtubeId: "", isFree: false },
+                            { id: "11-14", title: "Bài 14. Phép chiếu song song", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Giới hạn. Hàm số liên tục",
+                        lessons: [
+                            { id: "11-15", title: "Bài 15. Giới hạn của dãy số", youtubeId: "", isFree: false },
+                            { id: "11-16", title: "Bài 16. Giới hạn của hàm số", youtubeId: "", isFree: false },
+                            { id: "11-17", title: "Bài 17. Hàm số liên tục", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Hàm số mũ và hàm số lôgarit",
+                        lessons: [
+                            { id: "11-18", title: "Bài 18. Lũy thừa với số mũ thực", youtubeId: "", isFree: false },
+                            { id: "11-19", title: "Bài 19. Lôgarit", youtubeId: "", isFree: false },
+                            { id: "11-20", title: "Bài 20. Hàm số mũ và hàm số lôgarit", youtubeId: "", isFree: false },
+                            { id: "11-21", title: "Bài 21. Phương trình, bất phương trình mũ và lôgarit", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VII. Quan hệ vuông góc trong không gian",
+                        lessons: [
+                            { id: "11-22", title: "Bài 22. Hai đường thẳng vuông góc", youtubeId: "", isFree: false },
+                            { id: "11-23", title: "Bài 23. Đường thẳng vuông góc với mặt phẳng", youtubeId: "", isFree: false },
+                            { id: "11-24", title: "Bài 24. Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", youtubeId: "", isFree: false },
+                            { id: "11-25", title: "Bài 25. Hai mặt phẳng vuông góc", youtubeId: "", isFree: false },
+                            { id: "11-26", title: "Bài 26. Khoảng cách", youtubeId: "", isFree: false },
+                            { id: "11-27", title: "Bài 27. Thể tích", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VIII. Các quy tắc tính xác suất",
+                        lessons: [
+                            { id: "11-28", title: "Bài 28. Biến cố hợp, biến cố giao, biến cố độc lập", youtubeId: "", isFree: false },
+                            { id: "11-29", title: "Bài 29. Công thức cộng xác suất", youtubeId: "", isFree: false },
+                            { id: "11-30", title: "Bài 30. Công thức nhân xác suất cho hai biến cố độc lập", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IX. Đạo hàm",
+                        lessons: [
+                            { id: "11-31", title: "Bài 31. Định nghĩa và ý nghĩa của đạo hàm", youtubeId: "", isFree: false },
+                            { id: "11-32", title: "Bài 32. Các quy tắc tính đạo hàm", youtubeId: "", isFree: false },
+                            { id: "11-33", title: "Bài 33. Đạo hàm cấp hai", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            },
+
+            // ==================== TOÁN 12 ====================
+            12: {
+                gradeLabel: "Toán 12",
+                sidebarTitle: "CHƯƠNG TRÌNH TOÁN 12",
+                chapters: [
+                    {
+                        chapterTitle: "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+                        lessons: [
+                            {
+                                id: "12-1",
+                                title: "Bài 1. Tính đơn điệu và cực trị của hàm số",
+                                youtubeId: "52ZuenThhG0",
+                                isFree: true,
+                                summary: `
+                                    <p><strong>1. Tính đơn điệu:</strong> Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$:</p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Nếu $f'(x) > 0, \\forall x \\in K$ thì hàm số đồng biến trên $K$.</li>
+                                        <li>Nếu $f'(x) < 0, \\forall x \\in K$ thì hàm số nghịch biến trên $K$.</li>
+                                    </ul>
+                                    <p><strong>2. Cực trị của hàm số:</strong> Nếu $f'(x)$ đổi dấu khi đi qua $x_0$ thì $x_0$ là điểm cực trị của hàm số.</p>
+                                `,
+                                quiz: [
+                                    {
+                                        question: "Cho hàm số $y = x^3 - 3x + 2$. Hàm số nghịch biến trên khoảng nào dưới đây?",
+                                        options: ["$(-\\infty; -1)$", "$(-1; 1)$", "$(1; +\\infty)$", "$(0; +\\infty)$"],
+                                        correct: 1,
+                                        explanation: "Ta có $y' = 3x^2 - 3$. Giải $y' < 0 \\Leftrightarrow -1 < x < 1$. Vậy hàm số nghịch biến trên $(-1; 1)$."
+                                    },
+                                    {
+                                        question: "Số điểm cực trị của hàm số $y = x^4 - 2x^2 + 3$ là:",
+                                        options: ["$0$", "$1$", "$2$", "$3$"],
+                                        correct: 3,
+                                        explanation: "$y' = 4x^3 - 4x = 4x(x^2 - 1) = 0$ có $3$ nghiệm phân biệt $x = 0, x = \\pm 1$ nên hàm số có $3$ điểm cực trị."
+                                    }
+                                ]
+                            },
+                            { id: "12-2", title: "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", youtubeId: "", isFree: false },
+                            { id: "12-3", title: "Bài 3. Đường tiệm cận của đồ thị hàm số", youtubeId: "", isFree: false },
+                            { id: "12-4", title: "Bài 4. Khảo sát sự biến thiên và vẽ đồ thị của hàm số", youtubeId: "", isFree: false },
+                            { id: "12-5", title: "Bài 5. Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương II. Vectơ và hệ trục tọa độ trong không gian",
+                        lessons: [
+                            { id: "12-6", title: "Bài 6. Vectơ trong không gian", youtubeId: "", isFree: false },
+                            { id: "12-7", title: "Bài 7. Hệ trục tọa độ trong không gian", youtubeId: "", isFree: false },
+                            { id: "12-8", title: "Bài 8. Biểu thức tọa độ của các phép toán vectơ", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+                        lessons: [
+                            { id: "12-9", title: "Bài 9. Khoảng biến thiên và khoảng tứ phân vị", youtubeId: "", isFree: false },
+                            { id: "12-10", title: "Bài 10. Phương sai và độ lệch chuẩn", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương IV. Nguyên hàm và tích phân",
+                        lessons: [
+                            { id: "12-11", title: "Bài 11. Nguyên hàm", youtubeId: "", isFree: true },
+                            { id: "12-12", title: "Bài 12. Tích phân", youtubeId: "", isFree: false },
+                            { id: "12-13", title: "Bài 13. Ứng dụng hình học của tích phân", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương V. Phương pháp tọa độ trong không gian",
+                        lessons: [
+                            { id: "12-14", title: "Bài 14. Phương trình mặt phẳng", youtubeId: "", isFree: false },
+                            { id: "12-15", title: "Bài 15. Phương trình đường thẳng trong không gian", youtubeId: "", isFree: false },
+                            { id: "12-16", title: "Bài 16. Công thức tính góc trong không gian", youtubeId: "", isFree: false },
+                            { id: "12-17", title: "Bài 17. Phương trình mặt cầu", youtubeId: "", isFree: false }
+                        ]
+                    },
+                    {
+                        chapterTitle: "Chương VI. Xác suất có điều kiện",
+                        lessons: [
+                            { id: "12-18", title: "Bài 18. Xác suất có điều kiện", youtubeId: "", isFree: false },
+                            { id: "12-19", title: "Bài 19. Công thức xác suất toàn phần và công thức Bayes", youtubeId: "", isFree: false }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // ==================== BIẾN TRẠNG THÁI ỨNG DỤNG & TÀI KHOẢN ====================
+        const AUTH_STORAGE_KEY = "toan_thay_hieu_logged_in_user";
+        let currentUser = null; // Lưu thông tin tài khoản học viên đang đăng nhập (null nếu chưa đăng nhập)
+
+        let currentGrade = 8;
+        let flatLessonList = [];
+        let currentLessonIndex = 0;
+        let currentLessonObj = null;
+        let currentChapterTitle = "";
+        let openChapters = {};
+        let userAnswers = {};
+
+        // Kiểm tra phiên đăng nhập đã lưu trong localStorage
+        function loadSavedSession() {
+            try {
+                const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.username) {
+                        currentUser = parsed;
+                    }
+                }
+            } catch (e) {
+                currentUser = null;
+            }
+        }
+
+        // Kiểm tra học sinh có quyền xem bài học này hay không
+        function canAccessLesson(lesson) {
+            if (!lesson) return false;
+            if (currentUser !== null) return true; // Đã đăng nhập -> mở khóa toàn bộ
+            return lesson.isFree === true; // Chưa đăng nhập -> chỉ xem được bài isFree: true
+        }
+
+        // Render giao diện nút Đăng nhập / Tên tài khoản trên Header & Chú thích Sidebar
+        function updateAuthUI() {
+            const desktopArea = document.getElementById('auth-area-desktop');
+            const mobileArea = document.getElementById('auth-area-mobile');
+            const legendArea = document.getElementById('sidebar-legend');
+
+            if (currentUser) {
+                // Đã đăng nhập
+                desktopArea.innerHTML = `
+                    <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <p class="text-xs font-extrabold text-slate-900">${currentUser.fullName}</p>
+                            <p class="text-[10px] font-semibold text-emerald-700">Đã mở khóa toàn bộ</p>
+                        </div>
+                    </div>
+                    <button onclick="logoutStudent()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-600 border border-slate-200 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="Đăng xuất">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Đăng xuất</span>
+                    </button>
+                `;
+
+                mobileArea.innerHTML = `
+                    <span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold flex items-center gap-1">
+                        <i class="fa-solid fa-unlock text-emerald-600"></i>
+                        <span class="max-w-[90px] truncate">${currentUser.fullName}</span>
+                    </span>
+                    <button onclick="logoutStudent()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold cursor-pointer">
+                        Thoát
+                    </button>
+                `;
+
+                legendArea.innerHTML = `
+                    <span class="flex items-center gap-1.5 text-emerald-700 font-semibold">
+                        <i class="fa-solid fa-lock-open text-emerald-600"></i>
+                        <span>Tài khoản học viên: Đã mở khóa tất cả bài giảng</span>
+                    </span>
+                `;
+            } else {
+                // Chưa đăng nhập
+                desktopArea.innerHTML = `
+                    <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Đăng nhập</span>
+                    </button>
+                `;
+
+                mobileArea.innerHTML = `
+                    <button onclick="openLoginModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Đăng nhập</span>
+                    </button>
+                `;
+
+                legendArea.innerHTML = `
+                    <span class="flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">Học thử</span>
+                        <span>Xem miễn phí</span>
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-orange-500"></i>
+                        <span>Cần đăng nhập</span>
+                    </span>
+                `;
+            }
+        }
+
+        // Mở / Đóng Modal Đăng nhập
+        function openLoginModal() {
+            document.getElementById('login-error-box').classList.add('hidden');
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('login-username').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Xử lý Đăng nhập
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim().toLowerCase();
+            const passwordInput = document.getElementById('login-password').value.trim();
+
+            const matchedAccount = STUDENT_ACCOUNTS.find(
+                acc => acc.username.toLowerCase() === usernameInput && acc.password === passwordInput
+            );
+
+            if (matchedAccount) {
+                currentUser = {
+                    username: matchedAccount.username,
+                    fullName: matchedAccount.fullName,
+                    grade: matchedAccount.grade
+                };
+                try {
+                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(currentUser));
+                } catch (e) {}
+
+                closeLoginModal();
+                document.getElementById('login-form').reset();
+                updateAuthUI();
+                renderAccordion(document.getElementById('lesson-search-input').value);
+                selectLessonByFlatIndex(currentLessonIndex); // Mở khóa ngay bài đang xem
+
+                showToast(
+                    "Đăng nhập thành công!",
+                    `Chào mừng ${currentUser.fullName}. Toàn bộ bài giảng video Toán 6 – 12 đã được mở khóa!`
+                );
+            } else {
+                const errBox = document.getElementById('login-error-box');
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        // Dùng thử tài khoản mẫu 1 click
+        function quickDemoLogin() {
+            document.getElementById('login-username').value = "hocsinh";
+            document.getElementById('login-password').value = "123456";
+            handleLoginSubmit(new Event('submit'));
+        }
+
+        // Đăng xuất
+        function logoutStudent() {
+            currentUser = null;
+            try {
+                localStorage.removeItem(AUTH_STORAGE_KEY);
+            } catch (e) {}
+            updateAuthUI();
+            renderAccordion(document.getElementById('lesson-search-input').value);
+            selectLessonByFlatIndex(currentLessonIndex);
+            showToast("Đã đăng xuất", "Các bài giảng nâng cao đã trở về trạng thái khóa.");
+        }
+
+        // Hàm render công thức Toán bằng KaTeX
+        function renderMath() {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // ==================== CHỌN KHỐI LỚP (6 -> 12) ====================
+        function selectGrade(grade) {
+            currentGrade = grade;
+            const gradeData = curriculumData[grade];
+            if (!gradeData) return;
+
+            // Cập nhật trạng thái nổi bật cho 7 nút trên thanh điều hướng đầu trang
+            document.querySelectorAll('.nav-grade-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-600', 'hover:text-blue-600', 'hover:bg-white/70');
+            });
+            const activeNavBtn = document.getElementById(`nav-grade-${grade}`);
+            if (activeNavBtn) {
+                activeNavBtn.classList.remove('text-slate-600', 'hover:text-blue-600', 'hover:bg-white/70');
+                activeNavBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                // Tự động cuộn nút lớp đang chọn vào giữa thanh cuộn trên mobile
+                activeNavBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            document.getElementById('sidebar-title').textContent = gradeData.sidebarTitle;
+            let totalLessons = 0;
+            flatLessonList = [];
+            openChapters = {};
+
+            let targetLessonIdx = 0;
+
+            gradeData.chapters.forEach((chapter, chIdx) => {
+                openChapters[chIdx] = chapter.defaultOpen || chIdx === 0;
+
+                chapter.lessons.forEach((lesson) => {
+                    if (lesson.isDefaultLesson) {
+                        targetLessonIdx = flatLessonList.length;
+                    }
+                    flatLessonList.push({
+                        lesson: lesson,
+                        chapterTitle: chapter.chapterTitle,
+                        chapterIndex: chIdx
+                    });
+                    totalLessons++;
+                });
+            });
+
+            document.getElementById('sidebar-stats').textContent = `${gradeData.chapters.length} chương • ${totalLessons} bài`;
+
+            const searchInput = document.getElementById('lesson-search-input');
+            if (searchInput) searchInput.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+
+            renderAccordion("");
+            selectLessonByFlatIndex(targetLessonIdx);
+        }
+
+        // ==================== RENDER DANH SÁCH CHƯƠNG & BÀI DẠNG ACCORDION ====================
+        function renderAccordion(searchQuery = "") {
+            const container = document.getElementById('accordion-curriculum');
+            container.innerHTML = '';
+
+            const gradeData = curriculumData[currentGrade];
+            const query = searchQuery.trim().toLowerCase();
+            let hasAnyMatch = false;
+
+            gradeData.chapters.forEach((chapter, chIdx) => {
+                const matchingLessons = chapter.lessons.filter(l => 
+                    !query || l.title.toLowerCase().includes(query) || chapter.chapterTitle.toLowerCase().includes(query)
+                );
+
+                if (matchingLessons.length === 0) return;
+                hasAnyMatch = true;
+
+                const isExpanded = query ? true : !!openChapters[chIdx];
+
+                const chapterCard = document.createElement('div');
+                chapterCard.className = 'rounded-xl border border-slate-200/80 bg-white overflow-hidden shadow-2xs';
+
+                const headerBtn = document.createElement('button');
+                headerBtn.className = `w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition cursor-pointer ${isExpanded ? 'bg-blue-50/80 text-blue-900 font-bold border-b border-blue-100' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold'}`;
+                headerBtn.innerHTML = `
+                    <div class="flex items-start gap-2 text-xs sm:text-sm leading-snug">
+                        <i class="fa-solid ${isExpanded ? 'fa-folder-open text-blue-600' : 'fa-folder text-amber-500'} mt-0.5 shrink-0"></i>
+                        <span>${chapter.chapterTitle}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform duration-200 shrink-0 ${isExpanded ? 'rotate-180 text-blue-600' : ''}"></i>
+                `;
+                headerBtn.onclick = () => {
+                    openChapters[chIdx] = !openChapters[chIdx];
+                    renderAccordion(document.getElementById('lesson-search-input').value);
+                };
+                chapterCard.appendChild(headerBtn);
+
+                if (isExpanded) {
+                    const lessonListDiv = document.createElement('div');
+                    lessonListDiv.className = 'p-1.5 space-y-1 bg-white';
+
+                    matchingLessons.forEach(lesson => {
+                        const flatIdx = flatLessonList.findIndex(item => item.lesson.id === lesson.id);
+                        const isSelected = currentLessonObj && currentLessonObj.id === lesson.id;
+                        const unlocked = canAccessLesson(lesson);
+
+                        const lessonBtn = document.createElement('button');
+                        lessonBtn.className = `w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm transition flex items-start justify-between gap-2 cursor-pointer ${
+                            isSelected 
+                            ? 'bg-blue-600 text-white font-bold shadow-xs' 
+                            : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 font-medium'
+                        }`;
+
+                        // Nhãn trạng thái bên phải tên bài: Học thử / Đã mở khóa / Ổ khóa
+                        let badgeHtml = '';
+                        if (lesson.isFree) {
+                            badgeHtml = `<span class="text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-100 text-emerald-700'}">Học thử</span>`;
+                        } else if (currentUser) {
+                            badgeHtml = `<span class="text-[10px] px-1.5 py-0.5 rounded font-semibold shrink-0 flex items-center gap-1 ${isSelected ? 'bg-white/20 text-emerald-200' : 'bg-emerald-50 text-emerald-600'}" title="Đã mở khóa"><i class="fa-solid fa-lock-open"></i></span>`;
+                        } else {
+                            badgeHtml = `<span class="text-[10px] px-1.5 py-0.5 rounded font-semibold shrink-0 flex items-center gap-1 ${isSelected ? 'bg-orange-400/30 text-amber-200' : 'bg-orange-50 text-orange-500'}" title="Cần đăng nhập"><i class="fa-solid fa-lock"></i></span>`;
+                        }
+
+                        lessonBtn.innerHTML = `
+                            <div class="flex items-start gap-2 leading-snug">
+                                <i class="fa-solid ${unlocked ? 'fa-circle-play' : 'fa-lock'} mt-0.5 shrink-0 ${
+                                    isSelected ? 'text-amber-300' : (unlocked ? 'text-blue-500' : 'text-orange-400')
+                                }"></i>
+                                <span>${lesson.title}</span>
+                            </div>
+                            ${badgeHtml}
+                        `;
+
+                        lessonBtn.onclick = () => selectLessonByFlatIndex(flatIdx);
+                        lessonListDiv.appendChild(lessonBtn);
+                    });
+
+                    chapterCard.appendChild(lessonListDiv);
+                }
+
+                container.appendChild(chapterCard);
+            });
+
+            if (!hasAnyMatch) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 text-slate-400 text-xs">
+                        <i class="fa-solid fa-magnifying-glass text-2xl mb-2 block text-slate-300"></i>
+                        Không tìm thấy bài học nào phù hợp với từ khóa "<strong>${searchQuery}</strong>"
+                    </div>
+                `;
+            }
+        }
+
+        function filterLessons(value) {
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderAccordion(value);
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('lesson-search-input');
+            input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderAccordion('');
+        }
+
+        // ==================== CHỌN VÀ HIỂN THỊ BÀI HỌC CỘT PHẢI ====================
+        function selectLessonByFlatIndex(flatIdx) {
+            if (flatIdx < 0 || flatIdx >= flatLessonList.length) return;
+            currentLessonIndex = flatIdx;
+            const item = flatLessonList[flatIdx];
+            currentLessonObj = item.lesson;
+            currentChapterTitle = item.chapterTitle;
+
+            openChapters[item.chapterIndex] = true;
+            renderAccordion(document.getElementById('lesson-search-input').value);
+
+            // Cập nhật Breadcrumb & Tiêu đề
+            document.getElementById('bc-grade').textContent = curriculumData[currentGrade].gradeLabel;
+            document.getElementById('bc-chapter').textContent = currentChapterTitle;
+            document.getElementById('bc-lesson').textContent = currentLessonObj.title;
+            document.getElementById('main-lesson-title').textContent = currentLessonObj.title;
+            document.getElementById('pdf-card-title').textContent = `Phiếu bài tập tự luyện: ${currentLessonObj.title}`;
+
+            const unlocked = canAccessLesson(currentLessonObj);
+            const hasVideo = currentLessonObj.youtubeId && currentLessonObj.youtubeId.trim() !== "";
+
+            const playerWrapper = document.getElementById('video-player-wrapper');
+            const lockedWrapper = document.getElementById('video-locked-wrapper');
+            const placeholderWrapper = document.getElementById('video-placeholder-wrapper');
+            const iframe = document.getElementById('youtube-iframe');
+            const statusPill = document.getElementById('video-status-pill');
+
+            const theoryContent = document.getElementById('lesson-theory-content');
+            const theoryLockOverlay = document.getElementById('theory-lock-overlay');
+            const pdfContentBox = document.getElementById('pdf-content-box');
+            const pdfLockOverlay = document.getElementById('pdf-lock-overlay');
+
+            if (!unlocked) {
+                // BÀI BỊ KHÓA (Chưa đăng nhập và isFree: false)
+                playerWrapper.classList.add('hidden');
+                placeholderWrapper.classList.add('hidden');
+                lockedWrapper.classList.remove('hidden');
+                iframe.src = ""; // Không nạp URL video để bảo mật nội dung
+
+                statusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 shrink-0";
+                statusPill.innerHTML = `<i class="fa-solid fa-lock"></i><span>Bài học bị khóa</span>`;
+
+                // Che mờ tóm tắt lý thuyết & PDF
+                theoryContent.classList.add('blur-xs', 'select-none');
+                theoryLockOverlay.classList.remove('hidden');
+                pdfContentBox.classList.add('blur-xs', 'select-none');
+                pdfLockOverlay.classList.remove('hidden');
+            } else {
+                // ĐƯỢC PHÉP XEM (Bài miễn phí hoặc học viên đã đăng nhập)
+                lockedWrapper.classList.add('hidden');
+                theoryContent.classList.remove('blur-xs', 'select-none');
+                theoryLockOverlay.classList.add('hidden');
+                pdfContentBox.classList.remove('blur-xs', 'select-none');
+                pdfLockOverlay.classList.add('hidden');
+
+                if (hasVideo) {
+                    playerWrapper.classList.remove('hidden');
+                    placeholderWrapper.classList.add('hidden');
+                    iframe.src = `https://www.youtube.com/embed/${currentLessonObj.youtubeId.trim()}?rel=0`;
+                } else {
+                    playerWrapper.classList.add('hidden');
+                    placeholderWrapper.classList.remove('hidden');
+                    iframe.src = "";
+                }
+
+                if (currentLessonObj.isFree) {
+                    statusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0";
+                    statusPill.innerHTML = `<i class="fa-solid fa-circle-play"></i><span>Học thử miễn phí</span>`;
+                } else {
+                    statusPill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0";
+                    statusPill.innerHTML = `<i class="fa-solid fa-lock-open"></i><span>Đã mở khóa học viên</span>`;
+                }
+            }
+
+            // Cập nhật nút Bài trước / Bài sau
+            document.getElementById('prev-lesson-btn').disabled = (currentLessonIndex === 0);
+            document.getElementById('next-lesson-btn').disabled = (currentLessonIndex === flatLessonList.length - 1);
+
+            // Cập nhật nội dung Tab 1: Tóm tắt kiến thức trọng tâm
+            if (currentLessonObj.summary) {
+                theoryContent.innerHTML = currentLessonObj.summary;
+            } else {
+                theoryContent.innerHTML = `
+                    <p>Nội dung tóm tắt lý thuyết và phương pháp giải các dạng bài tập trọng tâm của <strong>${currentLessonObj.title}</strong> đang được Thầy Hiếu - Cô Giang cập nhật.</p>
+                    <div class="bg-white p-3.5 rounded-xl border border-blue-100 text-xs sm:text-sm text-slate-600">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+                        <strong>Gợi ý học tập:</strong> Các em hãy chuẩn bị sẵn vở ghi, bút màu và thước kẻ để ghi chép các quy tắc giải nhanh khi xem bài giảng nhé!
+                    </div>
+                `;
+            }
+
+            // Cập nhật Tab 3: Luyện tập trắc nghiệm
+            userAnswers = {};
+            renderQuizForCurrentLesson();
+            renderMath();
+        }
+
+        function navigateLesson(step) {
+            const nextIdx = currentLessonIndex + step;
+            if (nextIdx >= 0 && nextIdx < flatLessonList.length) {
+                selectLessonByFlatIndex(nextIdx);
+            }
+        }
+
+        function switchContentTab(tabName) {
+            const tabs = ['theory', 'pdf', 'quiz'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`content-tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabName) {
+                    btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                    btn.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-white', 'text-blue-700', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:text-slate-900');
+                    panel.classList.add('hidden');
+                }
+            });
+            renderMath();
+        }
+
+        function renderQuizForCurrentLesson() {
+            const container = document.getElementById('quiz-questions-list');
+            const scoreBadge = document.getElementById('quiz-score-display');
+            container.innerHTML = '';
+
+            const questions = (currentLessonObj && currentLessonObj.quiz && currentLessonObj.quiz.length > 0) 
+                ? currentLessonObj.quiz 
+                : [
+                    {
+                        question: `Để nắm vững kiến thức của <strong>${currentLessonObj.title}</strong>, bước đầu tiên em cần làm gì?`,
+                        options: [
+                            "Đọc kỹ định nghĩa, định lý và các ví dụ mẫu trong bài giảng",
+                            "Học thuộc lòng đáp án mà không cần hiểu cách làm",
+                            "Bỏ qua phần lý thuyết và chỉ làm bài khó",
+                            "Không cần vẽ hình khi làm bài tập hình học"
+                        ],
+                        correct: 0,
+                        explanation: "Hiểu rõ bản chất định nghĩa, định lý và ví dụ mẫu là nền tảng quan trọng nhất để giải đúng mọi dạng bài tập."
+                    },
+                    {
+                        question: "Khi trình bày bài giải Toán tự luận trên lớp và trong bài kiểm tra, điều gì giúp em đạt điểm tối đa?",
+                        options: [
+                            "Chỉ ghi đáp số cuối cùng",
+                            "Trình bày rõ ràng từng bước biến đổi, nêu đầy đủ căn cứ áp dụng",
+                            "Viết tắt toàn bộ các ký hiệu toán học",
+                            "Không cần kiểm tra lại điều kiện xác định"
+                        ],
+                        correct: 1,
+                        explanation: "Trình bày mạch lạc, nêu rõ định lý/tính chất áp dụng và kiểm tra điều kiện giúp em không bị trừ điểm trình bày."
+                    }
+                ];
+
+            let score = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) score++;
+            });
+            scoreBadge.textContent = `Điểm: ${score} / ${questions.length}`;
+
+            const labels = ['A', 'B', 'C', 'D'];
+            questions.forEach((q, qIdx) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/80';
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">';
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[qIdx] === optIdx;
+                    const hasAnswered = userAnswers[qIdx] !== undefined;
+                    let styleClass = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400 hover:bg-blue-50/50';
+
+                    if (hasAnswered) {
+                        if (optIdx === q.correct) {
+                            styleClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-200';
+                        } else if (isSelected && optIdx !== q.correct) {
+                            styleClass = 'bg-red-50 border-red-400 text-red-900 font-semibold';
+                        } else {
+                            styleClass = 'bg-white border-slate-200 text-slate-400 opacity-75';
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="answerQuiz(${qIdx}, ${optIdx})" 
+                                class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-2.5 cursor-pointer ${styleClass}">
+                            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
+                                ${labels[optIdx]}
+                            </span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                let expHtml = '';
+                if (userAnswers[qIdx] !== undefined) {
+                    const isRight = userAnswers[qIdx] === q.correct;
+                    expHtml = `
+                        <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${isRight ? 'bg-emerald-100/70 text-emerald-950 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                            <p class="font-bold mb-0.5">
+                                ${isRight ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Chính xác!' : '<i class="fa-solid fa-circle-info text-amber-600 mr-1"></i>Chưa đúng, xem lời giải nhé:'}
+                            </p>
+                            <p>${q.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                qCard.innerHTML = `
+                    <p class="font-bold text-slate-900 text-sm sm:text-base">
+                        <span class="text-blue-600">Câu ${qIdx + 1}:</span> ${q.question}
+                    </p>
+                    ${optionsHtml}
+                    ${expHtml}
+                `;
+                container.appendChild(qCard);
+            });
+
+            renderMath();
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            renderQuizForCurrentLesson();
+        }
+
+        function resetCurrentQuiz() {
+            userAnswers = {};
+            renderQuizForCurrentLesson();
+            showToast("Đã làm mới bài trắc nghiệm", "Em có thể chọn lại đáp án từ đầu nhé!");
+        }
+
+        function downloadCurrentPDF() {
+            if (!currentLessonObj) return;
+            if (!canAccessLesson(currentLessonObj)) {
+                openLoginModal();
+                return;
+            }
+            if (currentLessonObj.pdfUrl && currentLessonObj.pdfUrl.trim() !== "") {
+                window.open(currentLessonObj.pdfUrl, "_blank");
+                return;
+            }
+            const fileName = `Phieu_Bai_Tap_${currentLessonObj.id}.txt`;
+            const textContent = `LỚP TOÁN THẦY HIẾU - CÔ GIANG\nĐịa chỉ: Đ. Yên Ninh - P. Yên Bái | SĐT/Zalo: 0963.034.313\nChương trình: ${curriculumData[currentGrade].gradeLabel}\n------------------------------------------------------------\nPHIẾU BÀI TẬP TỰ LUYỆN: ${currentLessonObj.title}\n\nHướng dẫn: Các em hoàn thành bài tập ra vở tự luận và nộp lại cho Thầy Hiếu - Cô Giang để được chấm chữa chi tiết.\nChúc các em học tốt!`;
+            const blob = new Blob([textContent], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(
+                "Đã tải phiếu bài tập!",
+                `Thầy cô có thể gắn link Google Drive PDF thật vào mục pdfUrl của "${currentLessonObj.title}".`
+            );
+        }
+
+        function openTrialModal() {
+            const modal = document.getElementById('trial-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrialModal() {
+            const modal = document.getElementById('trial-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitTrialForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('student-name').value.trim();
+            const grade = document.getElementById('student-grade').value;
+            const phone = document.getElementById('parent-phone').value.trim();
+
+            closeTrialModal();
+            document.getElementById('trial-form').reset();
+
+            showToast(
+                "Gửi yêu cầu thành công!",
+                `Cảm ơn phụ huynh em ${name} (${grade}). Thầy Hiếu - Cô Giang sẽ liên hệ qua SĐT ${phone} để cấp tài khoản & xếp lịch.`
+            );
+        }
+
+        let toastTimer;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+
+        // Khởi tạo trang khi tải xong
+        window.onload = function() {
+            loadSavedSession();
+            updateAuthUI();
+            selectGrade(8);
+        };
+    </script>
+</body>
+</html>
